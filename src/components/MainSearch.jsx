@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Container, Row, Col, Form } from "react-bootstrap";
 import Job from "./Job";
+import { Link } from "react-router-dom"; // <== importa Link
 
 const MainSearch = () => {
   const [query, setQuery] = useState("");
@@ -34,11 +35,25 @@ const MainSearch = () => {
         <Col xs={10} className="mx-auto my-3">
           <h1 className="display-1">Remote Jobs Search</h1>
         </Col>
+
+        <Col xs={10} className="mx-auto mb-2">
+          {/* ✅ Link ai preferiti */}
+          <Link to="/favourites" className="btn btn-warning">
+            ⭐ Vai ai Preferiti
+          </Link>
+        </Col>
+
         <Col xs={10} className="mx-auto">
           <Form onSubmit={handleSubmit}>
-            <Form.Control type="search" value={query} onChange={handleChange} placeholder="type and press Enter" />
+            <Form.Control
+              type="search"
+              value={query}
+              onChange={handleChange}
+              placeholder="type and press Enter"
+            />
           </Form>
         </Col>
+
         <Col xs={10} className="mx-auto mb-5">
           {jobs.map(jobData => (
             <Job key={jobData._id} data={jobData} />
@@ -50,3 +65,4 @@ const MainSearch = () => {
 };
 
 export default MainSearch;
+
